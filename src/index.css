@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --cl-canvas: #F6F5F0;
+  --cl-surface: #FFFFFF;
+  --cl-surface-muted: #F6F5F0;
+  --cl-surface-tint: #E3EFEA;
+  --cl-surface-tint-hover: #D1E3DC;
+  --cl-sidebar: #1B3B36;
+  --cl-sidebar-sub: #132A26;
+  --cl-sidebar-hover: #0F221F;
+  --cl-sidebar-border: #264E47;
+  --cl-sidebar-active-border: #2F5E55;
+  --cl-sidebar-ink: #FFFFFF;
+  --cl-sidebar-muted: #A7C4BC;
+  --cl-sidebar-soft: #E3EFEA;
+  --cl-ink: #1C1917;
+  --cl-muted: #57534E;
+  --cl-border: #E2DFD5;
+  --cl-divider: #F6F5F0;
+  --cl-accent: #047857;
+  --cl-accent-hover: #065F46;
+  --cl-accent-ink: #047857;
+  --cl-on-accent: #FFFFFF;
+  --cl-cta-ink: #1C1917;
+  --cl-cta-ink-hover: #292524;
+  --cl-on-cta-ink: #FFFFFF;
+  --cl-danger-bg: #FFF1F2;
+  --cl-danger-bg-hover: #FFE4E6;
+  --cl-danger-border: #FDA4AF;
+  --cl-danger-ink: #9F1239;
+  --cl-warn-bg: #FEF3C7;
+  --cl-warn-ink: #78350F;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --cl-canvas: #141917;
+  --cl-surface: #1B221F;
+  --cl-surface-muted: #232C28;
+  --cl-surface-tint: #1E312B;
+  --cl-surface-tint-hover: #253D36;
+  --cl-sidebar: #111614;
+  --cl-sidebar-sub: #171E1B;
+  --cl-sidebar-hover: #1E2724;
+  --cl-sidebar-border: #26312D;
+  --cl-sidebar-active-border: #33453E;
+  --cl-sidebar-ink: #F2EFE9;
+  --cl-sidebar-muted: #A7C4BC;
+  --cl-sidebar-soft: #D6E3DE;
+  --cl-ink: #F2EFE9;
+  --cl-muted: #A8B3AD;
+  --cl-border: #2E3A35;
+  --cl-divider: #25302B;
+  --cl-accent: #10B981;
+  --cl-accent-hover: #34D399;
+  --cl-accent-ink: #34D399;
+  --cl-on-accent: #081C15;
+  --cl-cta-ink: #F2EFE9;
+  --cl-cta-ink-hover: #E5E0D6;
+  --cl-on-cta-ink: #141917;
+  --cl-danger-bg: #3B151E;
+  --cl-danger-bg-hover: #4C1B26;
+  --cl-danger-border: #7F2D40;
+  --cl-danger-ink: #FDA4AF;
+  --cl-warn-bg: #2E230F;
+  --cl-warn-ink: #FCD34D;
+}
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-cl-canvas: var(--cl-canvas);
+  --color-cl-surface: var(--cl-surface);
+  --color-cl-muted-surface: var(--cl-surface-muted);
+  --color-cl-tint: var(--cl-surface-tint);
+  --color-cl-tint-hover: var(--cl-surface-tint-hover);
+
+  --color-cl-sidebar: var(--cl-sidebar);
+  --color-cl-sidebar-sub: var(--cl-sidebar-sub);
+  --color-cl-sidebar-hover: var(--cl-sidebar-hover);
+  --color-cl-sidebar-border: var(--cl-sidebar-border);
+  --color-cl-sidebar-active-border: var(--cl-sidebar-active-border);
+  --color-cl-sidebar-ink: var(--cl-sidebar-ink);
+  --color-cl-sidebar-muted: var(--cl-sidebar-muted);
+  --color-cl-sidebar-soft: var(--cl-sidebar-soft);
+
+  --color-cl-ink: var(--cl-ink);
+  --color-cl-muted: var(--cl-muted);
+  --color-cl-border: var(--cl-border);
+  --color-cl-divider: var(--cl-divider);
+
+  --color-cl-accent: var(--cl-accent);
+  --color-cl-accent-hover: var(--cl-accent-hover);
+  --color-cl-accent-ink: var(--cl-accent-ink);
+  --color-cl-on-accent: var(--cl-on-accent);
+
+  --color-cl-cta-ink: var(--cl-cta-ink);
+  --color-cl-cta-ink-hover: var(--cl-cta-ink-hover);
+  --color-cl-on-cta-ink: var(--cl-on-cta-ink);
+
+  --color-cl-danger-bg: var(--cl-danger-bg);
+  --color-cl-danger-bg-hover: var(--cl-danger-bg-hover);
+  --color-cl-danger-border: var(--cl-danger-border);
+  --color-cl-danger-ink: var(--cl-danger-ink);
+
+  --color-cl-warn-bg: var(--cl-warn-bg);
+  --color-cl-warn-ink: var(--cl-warn-ink);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    caret-color: var(--cl-accent);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--cl-canvas);
+    color: var(--cl-ink);
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    transition:
+      color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  button:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--cl-accent);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes sheetUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-sheet-up {
+  animation: sheetUp 200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-slide-down {
+  animation: slideDown 180ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-sheet-up,
+  .animate-slide-down {
+    animation: none;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
