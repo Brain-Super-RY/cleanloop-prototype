@@ -2,23 +2,23 @@ export const APP_NAME = 'CleanLoop'
 
 export const APP_IMAGES = {
   heroOnboarding: {
-    src: '/images/hero-onboarding.png',
+    src: '/images/hero-onboarding.jpg',
     alt: 'Ilustrasi kurir CleanLoop mengantar keranjang cucian mahasiswa ke area kos',
   },
   campusMap: {
-    src: '/images/campus-map.png',
+    src: '/images/campus-map.jpg',
     alt: 'Peta area kampus UNSIKA Timur, Telukjambe, dan titik kos mahasiswa',
   },
   laundryKilat: {
-    src: '/images/laundry-kilat.png',
+    src: '/images/laundry-kilat.jpg',
     alt: 'Gerai WashPoint Telukjambe dan Kilat Kos Laundry dengan rak pakaian rapi',
   },
   laundryExpress: {
-    src: '/images/laundry-express.png',
+    src: '/images/laundry-express.jpg',
     alt: 'Mesin pengering modern Kinclong Express Kos untuk layanan kilat mahasiswa',
   },
   laundryRapi: {
-    src: '/images/laundry-rapi.png',
+    src: '/images/laundry-rapi.jpg',
     alt: 'Tumpukan baju terlipat rapi dan wangi di BeresBersih Corner',
   },
 }
