@@ -1,13 +1,39 @@
-﻿import { useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { AlertCircle, ArrowLeft, CheckCircle2, Clock, RefreshCw, ShieldCheck, Wallet } from 'lucide-react'
 import { usePrototype } from '../context/PrototypeContext'
 import { formatRupiah } from '../data/mockLaundries'
+
+const QRIS_TTL_SECONDS = 15 * 60 - 1
+
+function formatCountdown(totalSec) {
+  const mins = String(Math.floor(totalSec / 60)).padStart(2, '0')
+  const secs = String(totalSec % 60).padStart(2, '0')
+  return `${mins}:${secs}`
+}
 
 export function PaymentPage() {
   const { state, goBack, finalizePayment } = usePrototype()
   const order = state.pendingPaymentOrder
   const [paymentError, setPaymentError] = useState(false)
   const [method, setMethod] = useState(order?.paymentMethod || 'QRIS')
+  const [secondsLeft, setSecondsLeft] = useState(QRIS_TTL_SECONDS)
+
+  useEffect(() => {
+    setSecondsLeft(QRIS_TTL_SECONDS)
+    setPaymentError(false)
+  }, [order?.id])
+
+  useEffect(() => {
+    if (!order || method !== 'QRIS' || paymentError) return undefined
+    if (secondsLeft <= 0) {
+      setPaymentError(true)
+      return undefined
+    }
+    const timer = setInterval(() => {
+      setSecondsLeft((prev) => (prev <= 1 ? 0 : prev - 1))
+    }, 1000)
+    return () => clearInterval(timer)
+  }, [order, method, paymentError, secondsLeft])
 
   if (!order) {
     return (
@@ -53,7 +79,8 @@ export function PaymentPage() {
               <div className="flex items-center justify-between gap-2 bg-cl-sidebar text-cl-sidebar-ink px-4 py-3 rounded-xl border border-cl-sidebar-border">
                 <span className="text-xs font-medium">Kode QRIS CleanLoop</span>
                 <span className="inline-flex items-center gap-2 font-mono text-xs font-medium text-amber-200 tabular-nums">
-                  <Clock className="w-4 h-4" strokeWidth={1.5} /> Berlaku 14:59
+                  <Clock className="w-4 h-4" strokeWidth={1.5} />
+                  {secondsLeft > 0 ? `Berlaku ${formatCountdown(secondsLeft)}` : 'Kedaluwarsa'}
                 </span>
               </div>
 
@@ -76,7 +103,10 @@ export function PaymentPage() {
                   <div className="flex flex-wrap gap-2">
                     <button
                       type="button"
-                      onClick={() => setPaymentError(false)}
+                      onClick={() => {
+                        setPaymentError(false)
+                        setSecondsLeft(QRIS_TTL_SECONDS)
+                      }}
                       className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cl-accent hover:bg-cl-accent-hover text-cl-on-accent text-xs font-medium cursor-pointer"
                     >
                       <RefreshCw className="w-4 h-4" strokeWidth={1.5} />
