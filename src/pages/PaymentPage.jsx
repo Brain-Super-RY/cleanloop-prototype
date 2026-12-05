@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+﻿import { useEffect, useRef, useState } from 'react'
 import { AlertCircle, ArrowLeft, CheckCircle2, Clock, RefreshCw, ShieldCheck, Wallet } from 'lucide-react'
 import { usePrototype } from '../context/PrototypeContext'
 import { formatRupiah } from '../data/mockLaundries'
@@ -17,11 +17,18 @@ export function PaymentPage() {
   const [paymentError, setPaymentError] = useState(false)
   const [method, setMethod] = useState(order?.paymentMethod || 'QRIS')
   const [secondsLeft, setSecondsLeft] = useState(QRIS_TTL_SECONDS)
+  const errorAlertRef = useRef(null)
 
   useEffect(() => {
     setSecondsLeft(QRIS_TTL_SECONDS)
     setPaymentError(false)
   }, [order?.id])
+
+  useEffect(() => {
+    if (paymentError && errorAlertRef.current) {
+      errorAlertRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    }
+  }, [paymentError])
 
   useEffect(() => {
     if (!order || method !== 'QRIS' || paymentError) return undefined
@@ -86,6 +93,7 @@ export function PaymentPage() {
 
               {paymentError && (
                 <div
+                  ref={errorAlertRef}
                   className="p-4 rounded-xl bg-cl-danger-bg border border-cl-danger-border space-y-3"
                   role="alert"
                 >
@@ -163,7 +171,7 @@ export function PaymentPage() {
                   </span>
                 </p>
                 <p className="text-xs text-cl-muted mt-1 text-center">
-                  Mendukung GoPay, OVO, DANA, ShopeePay, dan Mobile Banking
+                  Mendukung GoPay, OVO, DANA, ShopeePay, dan Mobile Banking. Jika waktu habis, Anda bisa buat QR baru atau ganti ke COD.
                 </p>
               </div>
             </>
@@ -210,6 +218,9 @@ export function PaymentPage() {
           </div>
 
           <div className="space-y-3 pt-2">
+            <p className="text-[11px] font-medium uppercase tracking-wide text-cl-muted">
+              Kontrol Simulasi Demo
+            </p>
             <button
               type="button"
               onClick={() => finalizePayment(method)}
@@ -217,7 +228,7 @@ export function PaymentPage() {
             >
               <CheckCircle2 className="w-4 h-4" strokeWidth={1.5} />
               <span>
-                {method === 'QRIS' ? 'Simulasi Bayar QRIS Berhasil' : 'Konfirmasi Pesanan COD'}
+                {method === 'QRIS' ? 'Simulasi Demo: Bayar Berhasil' : 'Konfirmasi Pesanan COD'}
               </span>
             </button>
 
@@ -227,7 +238,7 @@ export function PaymentPage() {
                 onClick={() => setPaymentError(true)}
                 className="w-full min-h-[44px] px-4 py-2 rounded-lg border border-cl-danger-border bg-cl-danger-bg hover:bg-cl-danger-bg-hover text-cl-danger-ink text-xs font-medium cursor-pointer"
               >
-                Simulasi Pembayaran Gagal / Uji Error Recovery
+                Simulasi Demo: Pembayaran Gagal / Uji Recovery
               </button>
             )}
           </div>

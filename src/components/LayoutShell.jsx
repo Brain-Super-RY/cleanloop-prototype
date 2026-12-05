@@ -164,7 +164,34 @@ export function LayoutShell({ children }) {
       </aside>
 
       {/* Main Content Area */}
-      <div className="flex-1 min-w-0 flex flex-col pb-24 md:pb-8">
+      <div className="flex-1 min-w-0 flex flex-col pb-28 md:pb-10">
+        {state.screen !== 'S04' && (
+          <div className="md:hidden flex items-center justify-between gap-2 px-4 py-2.5 bg-cl-surface border-b border-cl-border">
+            <button
+              type="button"
+              onClick={() => navigate('S04')}
+              className="flex items-center gap-2 text-left cursor-pointer"
+            >
+              <BrandMark size={26} />
+              <span className="text-sm font-semibold text-cl-ink">CleanLoop</span>
+            </button>
+            <div className="flex items-center gap-2">
+              <ThemeToggle variant="pill" surface="card" />
+              <button
+                type="button"
+                onClick={() => navigate('S16')}
+                aria-label="Buka Profil Mahasiswa"
+                className={`min-w-[40px] min-h-[40px] rounded-full border flex items-center justify-center cursor-pointer ${
+                  activeNav === 'S16'
+                    ? 'bg-cl-tint border-cl-accent text-cl-accent-ink'
+                    : 'bg-cl-surface border-cl-border text-cl-ink hover:bg-cl-tint'
+                }`}
+              >
+                <User className="w-4 h-4" strokeWidth={1.5} />
+              </button>
+            </div>
+          </div>
+        )}
         {simulatedReminderBanner && (
           <div className="px-4 pt-4 max-w-6xl w-full mx-auto">
             <div className="bg-cl-sidebar text-cl-sidebar-ink rounded-xl p-4 border border-cl-sidebar-border shadow-[0_8px_24px_rgba(28,25,23,0.08)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 animate-slide-down">
@@ -234,7 +261,10 @@ export function LayoutShell({ children }) {
               </span>
               <span>{tab.label}</span>
               {tab.badge ? (
-                <span className="absolute top-1 right-4 min-w-[16px] h-4 px-1 rounded-md bg-cl-sidebar text-cl-sidebar-ink font-mono text-[10px] font-medium flex items-center justify-center tabular-nums">
+                <span
+                  title={`${tab.badge} pesanan aktif`}
+                  className="absolute top-1 right-3 min-w-[16px] h-4 px-1 rounded-md bg-cl-sidebar text-cl-sidebar-ink font-mono text-[10px] font-medium flex items-center justify-center tabular-nums"
+                >
                   {tab.badge}
                 </span>
               ) : null}

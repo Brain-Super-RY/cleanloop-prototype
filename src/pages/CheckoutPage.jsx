@@ -29,7 +29,7 @@ export function CheckoutPage() {
   } = usePrototype()
 
   const draft = state.checkoutDraft
-  const { laundry, service, subtotal, pickupFee, discount, voucher, totalPrice } =
+  const { laundry, service, subtotal, pickupFee, discount, voucher, voucherWarning, totalPrice } =
     computeCheckoutSummary()
 
   const toggleNoteChip = (chipText) => {
@@ -128,26 +128,41 @@ export function CheckoutPage() {
                 >
                   <Plus className="w-4 h-4" strokeWidth={1.5} />
                 </button>
+                <span className="ml-2 px-2 py-1 rounded-md bg-cl-muted-surface border border-cl-border text-xs font-mono text-cl-muted tabular-nums">
+                  Min. {laundry.minOrderKg || 1} {service.unit}
+                </span>
               </div>
             </div>
 
             <div className="pt-3 border-t border-cl-divider">
-              <p className="text-sm font-semibold text-cl-ink mb-2">3. Pilih Slot Jemput Kurir</p>
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <p className="text-sm font-semibold text-cl-ink">3. Pilih Slot Jemput Kurir</p>
+                {!laundry.isOpen && (
+                  <span className="text-xs font-medium text-cl-danger-ink">
+                    Gerai tutup hari ini — pilih slot besok
+                  </span>
+                )}
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {PICKUP_SLOTS.map((slot) => {
-                  const active = draft.pickupSlot === slot
+                  const isTodaySlot = slot.startsWith('Hari ini')
+                  const disabled = !laundry.isOpen && isTodaySlot
+                  const active = draft.pickupSlot === slot && !disabled
                   return (
                     <button
                       key={slot}
                       type="button"
+                      disabled={disabled}
                       onClick={() => updateCheckoutDraft({ pickupSlot: slot })}
-                      className={`min-h-[44px] px-3 py-2 rounded-lg border text-xs font-medium text-left cursor-pointer ${
-                        active
-                          ? 'bg-cl-accent text-cl-on-accent border-cl-accent'
-                          : 'bg-cl-muted-surface text-cl-ink border-cl-border hover:bg-cl-tint'
+                      className={`min-h-[44px] px-3 py-2 rounded-lg border text-xs font-medium text-left ${
+                        disabled
+                          ? 'bg-cl-muted-surface text-cl-muted border-cl-border opacity-55 cursor-not-allowed'
+                          : active
+                          ? 'bg-cl-accent text-cl-on-accent border-cl-accent cursor-pointer'
+                          : 'bg-cl-muted-surface text-cl-ink border-cl-border hover:bg-cl-tint cursor-pointer'
                       }`}
                     >
-                      {slot}
+                      {slot} {disabled ? '(Tutup)' : ''}
                     </button>
                   )
                 })}
@@ -220,10 +235,16 @@ export function CheckoutPage() {
                   <Tag className="w-4 h-4 text-cl-muted shrink-0" strokeWidth={1.5} />
                   <span className="text-xs md:text-sm font-medium text-cl-ink truncate">
                     {voucher ? (
-                      <>
-                        Terpasang: <span className="font-mono">{voucher.code}</span> (Hemat{' '}
-                        <span className="font-mono tabular-nums">{formatRupiah(discount)}</span>)
-                      </>
+                      voucherWarning ? (
+                        <>
+                          Terpasang: <span className="font-mono">{voucher.code}</span> (Belum aktif)
+                        </>
+                      ) : (
+                        <>
+                          Terpasang: <span className="font-mono">{voucher.code}</span> (Hemat{' '}
+                          <span className="font-mono tabular-nums">{formatRupiah(discount)}</span>)
+                        </>
+                      )
                     ) : (
                       'Pilih kupon GRATISJEMPUT atau MAHASISWA15'
                     )}
@@ -249,6 +270,9 @@ export function CheckoutPage() {
                   </button>
                 </div>
               </div>
+              {voucherWarning && (
+                <p className="mt-2 text-xs font-medium text-cl-danger-ink">{voucherWarning}</p>
+              )}
             </div>
 
             <div>

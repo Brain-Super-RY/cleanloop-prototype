@@ -5,6 +5,34 @@ export function ThemeToggle({ variant = 'segmented', surface = 'card' }) {
   const { theme, toggleTheme } = usePrototype()
   const isDark = theme === 'dark'
 
+  if (variant === 'pill') {
+    const cls =
+      surface === 'sidebar'
+        ? 'bg-cl-sidebar-sub border-cl-sidebar-border text-cl-sidebar-ink hover:bg-cl-sidebar-hover'
+        : 'bg-cl-surface border-cl-border text-cl-ink hover:bg-cl-tint'
+    return (
+      <button
+        type="button"
+        onClick={() => toggleTheme()}
+        aria-label={isDark ? 'Aktifkan tema terang' : 'Aktifkan tema gelap'}
+        aria-pressed={isDark}
+        className={`min-h-[40px] px-3 py-1.5 rounded-full border inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer ${cls}`}
+      >
+        {isDark ? (
+          <>
+            <Sun className="w-3.5 h-3.5" strokeWidth={1.5} />
+            <span>Terang</span>
+          </>
+        ) : (
+          <>
+            <Moon className="w-3.5 h-3.5" strokeWidth={1.5} />
+            <span>Gelap</span>
+          </>
+        )}
+      </button>
+    )
+  }
+
   if (variant === 'icon') {
     const cls =
       surface === 'sidebar'

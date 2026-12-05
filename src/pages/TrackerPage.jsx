@@ -61,6 +61,25 @@ export function TrackerPage() {
       </header>
 
       <div className="p-4 md:p-8 space-y-5">
+        {activeOrders.length > 1 && (
+          <div className="md:hidden flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            {activeOrders.map((o) => (
+              <button
+                key={o.id}
+                type="button"
+                onClick={() => setSelectedOrderId(o.id)}
+                className={`min-h-[40px] px-3 py-1.5 rounded-lg font-mono text-xs font-medium border whitespace-nowrap cursor-pointer tabular-nums ${
+                  o.id === order.id
+                    ? 'bg-cl-accent text-cl-on-accent border-cl-accent'
+                    : 'bg-cl-surface text-cl-ink border-cl-border'
+                }`}
+              >
+                {o.id} • {o.laundryName}
+              </button>
+            ))}
+          </div>
+        )}
+
         <div className="hidden md:flex items-center justify-between gap-4">
           <div>
             <h1 className="text-2xl font-semibold text-cl-ink">
@@ -174,7 +193,7 @@ export function TrackerPage() {
                     className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cl-sidebar hover:bg-cl-sidebar-sub border border-cl-sidebar-border text-cl-sidebar-ink text-xs font-medium cursor-pointer"
                   >
                     <FastForward className="w-4 h-4 text-cl-sidebar-muted" strokeWidth={1.5} />
-                    <span>Simulasi Tahap Berikutnya</span>
+                    <span>Simulasi Demo: Tahap Berikutnya</span>
                   </button>
                 </div>
               )}
@@ -256,6 +275,12 @@ export function TrackerPage() {
                   <dt className="text-cl-muted">Catatan Khusus</dt>
                   <dd className="font-normal text-cl-ink text-right">{order.notes || '-'}</dd>
                 </div>
+                {order.discount > 0 && (
+                  <div className="flex justify-between gap-2 text-cl-accent-ink font-medium">
+                    <dt>Diskon Kupon {order.voucherCode ? `(${order.voucherCode})` : ''}</dt>
+                    <dd className="font-mono tabular-nums">- {formatRupiah(order.discount)}</dd>
+                  </div>
+                )}
               </dl>
 
               <div className="pt-3 border-t border-cl-border flex items-center justify-between">
@@ -265,7 +290,7 @@ export function TrackerPage() {
                 </span>
               </div>
 
-              <div className="pt-2 space-y-2">
+              <div className="pt-4 mt-2 border-t border-cl-divider space-y-2">
                 {canModifySchedule ? (
                   <div className="grid grid-cols-2 gap-3">
                     <button

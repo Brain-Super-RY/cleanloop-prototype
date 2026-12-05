@@ -10,8 +10,8 @@ export function ReviewPage() {
     state.orders.find((o) => o.status === 'completed') ||
     state.orders[0]
 
-  const [rating, setRating] = useState(5)
-  const [selectedTags, setSelectedTags] = useState(['Wangi tahan lama', 'Tepat waktu'])
+  const [rating, setRating] = useState(0)
+  const [selectedTags, setSelectedTags] = useState([])
   const [text, setText] = useState('')
 
   const toggleTag = (tag) => {
@@ -22,7 +22,7 @@ export function ReviewPage() {
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    if (!target) return
+    if (!target || rating === 0) return
     submitReview(target.id, { rating, tags: selectedTags, text })
   }
 
@@ -68,7 +68,7 @@ export function ReviewPage() {
                 </button>
               ))}
               <span className="ml-2 font-mono text-sm font-semibold text-cl-ink tabular-nums">
-                {rating} / 5
+                {rating > 0 ? `${rating} / 5` : 'Pilih bintang'}
               </span>
             </div>
           </div>
@@ -112,9 +112,14 @@ export function ReviewPage() {
 
           <button
             type="submit"
-            className="w-full min-h-[48px] px-5 py-3 rounded-lg bg-cl-accent hover:bg-cl-accent-hover text-cl-on-accent text-sm font-medium cursor-pointer"
+            disabled={rating === 0}
+            className={`w-full min-h-[48px] px-5 py-3 rounded-lg text-sm font-medium ${
+              rating === 0
+                ? 'bg-cl-muted-surface text-cl-muted border border-cl-border cursor-not-allowed'
+                : 'bg-cl-accent hover:bg-cl-accent-hover text-cl-on-accent cursor-pointer'
+            }`}
           >
-            Kirim Ulasan ke Riwayat
+            {rating === 0 ? 'Pilih bintang dulu untuk mengirim ulasan' : 'Kirim Ulasan ke Riwayat'}
           </button>
         </form>
 

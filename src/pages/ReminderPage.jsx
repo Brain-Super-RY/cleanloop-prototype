@@ -13,13 +13,24 @@ export function ReminderPage() {
 
   return (
     <div className="p-4 md:p-8 space-y-5">
-      <div>
-        <h1 className="text-xl md:text-2xl font-semibold text-cl-ink">
-          Pengingat Jadwal Cuci Mingguan
-        </h1>
-        <p className="text-sm text-cl-muted mt-1">
-          Atur pengingat rutin agar stok pakaian kuliah tetap siap saat minggu praktikum padat
-        </p>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-xl md:text-2xl font-semibold text-cl-ink">
+            Pengingat Jadwal Cuci Mingguan
+          </h1>
+          <p className="text-sm text-cl-muted mt-1">
+            Atur pengingat rutin agar stok pakaian kuliah tetap siap saat minggu praktikum padat
+          </p>
+        </div>
+        <span
+          className={`px-3 py-1.5 rounded-full border text-xs font-medium ${
+            rem.enabled
+              ? 'bg-cl-tint border-cl-accent text-cl-accent-ink'
+              : 'bg-cl-muted-surface border-cl-border text-cl-muted'
+          }`}
+        >
+          {rem.enabled ? `Aktif: ${rem.day}, ${rem.time} WIB` : 'Pengingat Dijeda'}
+        </span>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">

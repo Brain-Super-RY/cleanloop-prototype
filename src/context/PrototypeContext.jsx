@@ -305,7 +305,9 @@ export function PrototypeProvider({ children }) {
           laundryId: laundry.id,
           serviceKey: overrides.serviceKey || laundry.services[0].key,
           quantity: overrides.quantity || Math.max(laundry.minOrderKg || 2, 2),
-          pickupSlot: overrides.pickupSlot || 'Hari ini, 17.00 - 19.00',
+          pickupSlot:
+            overrides.pickupSlot ||
+            (laundry.isOpen ? 'Hari ini, 17.00 - 19.00' : 'Besok, 08.00 - 10.00'),
           notes: overrides.notes ?? '',
           paymentMethod: overrides.paymentMethod || state.userProfile.favoritePayment || 'QRIS',
           voucherCode: overrides.voucherCode ?? state.checkoutDraft.voucherCode ?? '',
@@ -346,8 +348,13 @@ export function PrototypeProvider({ children }) {
     const pickupFee = laundry.pickupFee || 0
     const voucher = MOCK_VOUCHERS.find((v) => v.code === draft.voucherCode) || null
     let discount = 0
-    if (voucher && subtotal >= voucher.minTotal) {
-      if (voucher.discountType === 'pickup_or_flat') {
+    let voucherWarning = ''
+    if (voucher) {
+      if (subtotal < voucher.minTotal) {
+        voucherWarning = `Minimal belanja ${formatRupiah(voucher.minTotal)} (kurang ${formatRupiah(
+          voucher.minTotal - subtotal
+        )}) agar kupon ${voucher.code} aktif.`
+      } else if (voucher.discountType === 'pickup_or_flat') {
         discount = Math.min(pickupFee > 0 ? pickupFee : voucher.amount, voucher.amount)
       } else if (voucher.discountType === 'percent') {
         discount = Math.min(Math.round((subtotal * voucher.percent) / 100), voucher.maxDiscount)
@@ -356,7 +363,7 @@ export function PrototypeProvider({ children }) {
       }
     }
     const totalPrice = Math.max(0, subtotal + pickupFee - discount)
-    return { laundry, service, subtotal, pickupFee, discount, voucher, totalPrice }
+    return { laundry, service, subtotal, pickupFee, discount, voucher, voucherWarning, totalPrice }
   }
 
   const proceedToPayment = () => {
@@ -587,11 +594,13 @@ export function PrototypeProvider({ children }) {
 
   const resetDemo = () => {
     localStorage.removeItem(STORAGE_KEY)
+    localStorage.removeItem(THEME_STORAGE_KEY)
     setState(DEFAULT_STATE)
+    setTheme('light')
     setHistoryStack([])
     setSimulatedReminderBanner(false)
     setConfirmModal(null)
-    showToast('Data demo berhasil direset ke kondisi awal.', 'info')
+    showToast('Data demo dan tema berhasil direset ke kondisi awal.', 'info')
   }
 
   const activeOrders = state.orders.filter((o) => o.status === 'active')

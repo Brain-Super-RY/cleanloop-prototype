@@ -41,7 +41,17 @@ export function HomePage() {
   } = usePrototype()
 
   const [query, setQuery] = useState('')
-  const [filter, setFilter] = useState('all')
+  const [activeFilters, setActiveFilters] = useState([])
+
+  const toggleFilter = (key) => {
+    if (key === 'all') {
+      setActiveFilters([])
+      return
+    }
+    setActiveFilters((prev) =>
+      prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]
+    )
+  }
 
   const filteredLaundries = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -53,16 +63,16 @@ export function HomePage() {
           l.services.some((s) => s.name.toLowerCase().includes(q))
         if (!hit) return false
       }
-      if (filter === 'open') return l.isOpen
-      if (filter === 'free_pickup') return l.freePickup
-      if (filter === 'express') return hasExpressService(l)
+      if (activeFilters.includes('open') && !l.isOpen) return false
+      if (activeFilters.includes('free_pickup') && !l.freePickup) return false
+      if (activeFilters.includes('express') && !hasExpressService(l)) return false
       return true
     })
-    if (filter === 'cheapest') {
+    if (activeFilters.includes('cheapest')) {
       return [...list].sort((a, b) => getLowestPrice(a) - getLowestPrice(b))
     }
     return list
-  }, [query, filter])
+  }, [query, activeFilters])
 
   const latestActiveOrder = activeOrders[0] || null
   const activeStageLabel = latestActiveOrder
@@ -80,14 +90,14 @@ export function HomePage() {
           <button
             type="button"
             onClick={() => navigate('S10')}
-            className="min-h-[44px] flex items-center gap-2 px-3 py-2 rounded-lg bg-cl-sidebar-sub border border-cl-sidebar-border text-left max-w-[54%] cursor-pointer"
+            className="min-w-0 flex-1 min-h-[44px] flex items-center gap-2 px-3 py-2 rounded-lg bg-cl-sidebar-sub border border-cl-sidebar-border text-left cursor-pointer"
           >
             <MapPin className="w-4 h-4 text-cl-sidebar-muted shrink-0" strokeWidth={1.5} />
             <span className="text-xs font-medium truncate">{formatShortAddress(primaryAddress)}</span>
           </button>
 
-          <div className="flex items-center gap-2">
-            <ThemeToggle variant="icon" surface="sidebar" />
+          <div className="flex items-center gap-1.5 shrink-0">
+            <ThemeToggle variant="pill" surface="sidebar" />
             <button
               type="button"
               onClick={() => navigate('S13')}
@@ -172,15 +182,17 @@ export function HomePage() {
 
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
             {FILTERS.map((f) => {
-              const active = filter === f.key
+              const active =
+                f.key === 'all' ? activeFilters.length === 0 : activeFilters.includes(f.key)
               return (
                 <button
                   key={f.key}
                   type="button"
-                  onClick={() => setFilter(f.key)}
+                  onClick={() => toggleFilter(f.key)}
+                  aria-pressed={active}
                   className={`min-h-[44px] px-3 py-2 rounded-md text-xs font-medium whitespace-nowrap border cursor-pointer ${
                     active
-                      ? 'bg-cl-cta-ink text-cl-on-cta-ink border-cl-cta-ink'
+                      ? 'bg-cl-accent text-cl-on-accent border-cl-accent'
                       : 'bg-cl-surface text-cl-ink border-cl-border hover:bg-cl-tint'
                   }`}
                 >
