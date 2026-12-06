@@ -184,6 +184,10 @@ export function PrototypeProvider({ children }) {
   }, [theme])
 
   useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [state.screen])
+
+  useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
     } catch {

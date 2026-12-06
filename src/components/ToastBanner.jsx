@@ -27,7 +27,7 @@ export function ToastBanner() {
 
   return (
     <div
-      className={`fixed bottom-24 left-4 right-4 md:bottom-6 md:left-6 md:right-auto md:max-w-md z-50 px-4 py-3 rounded-xl border shadow-[0_8px_24px_rgba(28,25,23,0.12)] flex items-center gap-3 animate-slide-down ${current.bg}`}
+      className={`fixed bottom-36 left-4 right-4 md:bottom-6 md:left-6 md:right-auto md:max-w-md z-50 px-4 py-3 rounded-xl border shadow-[0_8px_24px_rgba(28,25,23,0.12)] flex items-center gap-3 animate-slide-down ${current.bg}`}
       role="status"
       aria-live="polite"
     >

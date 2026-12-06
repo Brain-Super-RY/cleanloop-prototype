@@ -62,19 +62,19 @@ export function TrackerPage() {
 
       <div className="p-4 md:p-8 space-y-5">
         {activeOrders.length > 1 && (
-          <div className="md:hidden flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <div className="md:hidden flex flex-wrap items-center gap-2 pb-1">
             {activeOrders.map((o) => (
               <button
                 key={o.id}
                 type="button"
                 onClick={() => setSelectedOrderId(o.id)}
-                className={`min-h-[40px] px-3 py-1.5 rounded-lg font-mono text-xs font-medium border whitespace-nowrap cursor-pointer tabular-nums ${
+                className={`min-h-[40px] px-3 py-1.5 rounded-lg font-mono text-xs font-medium border cursor-pointer tabular-nums ${
                   o.id === order.id
                     ? 'bg-cl-accent text-cl-on-accent border-cl-accent'
                     : 'bg-cl-surface text-cl-ink border-cl-border'
                 }`}
               >
-                {o.id} • {o.laundryName}
+                {o.id} • {o.laundryName.split(' ')[0]}
               </button>
             ))}
           </div>

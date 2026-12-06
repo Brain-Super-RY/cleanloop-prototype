@@ -95,13 +95,13 @@ export function CheckoutPage() {
 
           {/* Estimasi Berat / Jumlah & Slot Jemput */}
           <section className="bg-cl-surface rounded-xl p-5 border border-cl-border space-y-4">
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <div>
                 <h2 className="text-base font-semibold text-cl-ink">
                   2. Estimasi {service.unit === 'kg' ? 'Berat (kg)' : 'Jumlah Item'}
                 </h2>
-                <p className="text-xs text-cl-muted">
-                  Minimal <span className="font-mono tabular-nums">{laundry.minOrderKg} {service.unit}</span> • Berat final disesuaikan saat timbang
+                <p className="text-xs text-cl-muted mt-0.5">
+                  Berat final disesuaikan saat timbang oleh kurir
                 </p>
               </div>
               <div className="flex items-center gap-2">
